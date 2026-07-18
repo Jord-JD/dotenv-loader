@@ -6,12 +6,20 @@ if (function_exists('dotEnvLoader')) {
 
 } else {
 
-    function dotEnvLoader() {
-        
-        $path = realpath(__DIR__.'/../../../../');
+    function dotEnvLoader($path = null) {
+        if ($path === null) {
+            $path = realpath(__DIR__.'/../../../../');
+        } else {
+            $path = realpath($path);
+        }
 
-        if (file_exists($path.'/.env')) {
-            $dotEnv = new Dotenv\Dotenv($path);
+        if ($path && file_exists($path.'/.env')) {
+            if (method_exists('Dotenv\Dotenv', 'createUnsafeImmutable')) {
+                $dotEnv = Dotenv\Dotenv::createUnsafeImmutable($path);
+            } else {
+                $dotEnv = new Dotenv\Dotenv($path);
+            }
+
             $dotEnv->load();
         }
     }

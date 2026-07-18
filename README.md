@@ -14,3 +14,5 @@ You'll then be able to create a `.env` file in your project's root directory
 `getenv` function.
 
 For an actual example of how to use `dotenv-loader`, see the [`test` directory](test/).
+
+The loader supports both the legacy phpdotenv 2.x line on old PHP runtimes and the maintained phpdotenv 5.x line on current PHP versions. To load a specific directory explicitly, call `dotEnvLoader('/path/to/project')`.
