@@ -15,12 +15,20 @@
   "license": "LGPL-3.0-only",
   "require": {
     "php": ">=5.5.9",
-    "vlucas/phpdotenv": "2.*"
+    "vlucas/phpdotenv": "^2.6||^5.5"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^4.8||^9.6"
   },
   "autoload": {
     "files": [
       "src/DotEnvLoader.php"
     ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "JordJD\\DotEnvLoader\\Tests\\": "tests/"
+    }
   },
   "replace": {
     "divineomega/dotenv-loader": "self.version"
@@ -29,6 +37,5 @@
     "branch-alias": {
       "dev-master": "4.0-dev"
     }
-  },
-  "require-dev": {}
+  }
 }
